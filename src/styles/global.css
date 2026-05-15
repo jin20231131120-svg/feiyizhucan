@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700&family=ZCOOL+XiaoWei&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: #FDF6EE;
+    color: #3D2B1F;
+    font-family: 'Noto Sans SC', PingFang SC, Microsoft YaHei, sans-serif;
+  }
+
+  h1, h2, h3 {
+    font-family: 'ZCOOL XiaoWei', 'Noto Serif SC', STSong, serif;
+  }
+}
+
+@layer components {
+  /* Ornament divider */
+  .divider-ornament {
+    @apply flex items-center gap-4 my-8;
+  }
+  .divider-ornament::before,
+  .divider-ornament::after {
+    content: '';
+    @apply flex-1 h-px bg-gradient-to-r from-transparent via-primary-400 to-transparent;
+  }
+
+  /* Section header */
+  .section-title {
+    @apply font-display text-3xl md:text-4xl text-warm-text text-center relative;
+  }
+  .section-title::after {
+    content: '';
+    @apply block w-16 h-1 bg-primary-500 mx-auto mt-3 rounded-full;
+  }
+
+  /* Cards */
+  .card-warm {
+    @apply bg-warm-card rounded-2xl shadow-card border border-primary-100 hover:shadow-warm transition-all duration-300 hover:-translate-y-1;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-primary-500 hover:bg-primary-600 text-white font-medium px-6 py-3 rounded-xl transition-all duration-200 shadow-warm hover:shadow-warm-lg hover:-translate-y-0.5 active:translate-y-0;
+  }
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border-2 border-primary-400 text-primary-600 hover:bg-primary-50 font-medium px-6 py-3 rounded-xl transition-all duration-200;
+  }
+  .btn-accent {
+    @apply inline-flex items-center gap-2 bg-accent text-warm-text font-medium px-6 py-3 rounded-xl transition-all duration-200 hover:bg-accent-dark shadow-sm;
+  }
+
+  /* Form inputs */
+  .form-input {
+    @apply w-full border border-primary-200 rounded-xl px-4 py-3 bg-white text-warm-text placeholder-warm-muted focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent transition-all duration-200;
+  }
+  .form-label {
+    @apply block text-sm font-medium text-warm-text mb-1.5;
+  }
+
+  /* Tag badges */
+  .tag {
+    @apply inline-block px-3 py-1 rounded-full text-xs font-medium;
+  }
+  .tag-orange { @apply bg-primary-100 text-primary-700; }
+  .tag-yellow { @apply bg-accent-light text-amber-800; }
+
+  /* Pattern background */
+  .pattern-bg {
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(249,162,108,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(255,217,102,0.1) 0%, transparent 50%);
+  }
+
+  /* Scroll image strip */
+  .img-strip {
+    @apply flex gap-4 overflow-hidden;
+  }
+
+  /* Nav link */
+  .nav-link {
+    @apply relative text-warm-text hover:text-primary-500 font-medium transition-colors duration-200 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary-400 after:transition-all hover:after:w-full;
+  }
+  .nav-link.active { @apply text-primary-500 after:w-full; }
+}
+
+/* Scroll marquee animation */
+.marquee-track { animation: marquee 30s linear infinite; }
+.marquee-track:hover { animation-play-state: paused; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Hero decorative ink-wash circles */
+.ink-circle {
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.25;
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Timeline line */
+.timeline-item:not(:last-child) > .timeline-dot::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(to bottom, #F9A26C, transparent);
+}

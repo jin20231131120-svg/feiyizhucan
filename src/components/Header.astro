@@ -1,0 +1,88 @@
+---
+export interface Props { currentPage?: string; }
+const { currentPage = '' } = Astro.props;
+
+const navItems = [
+  { href: '/',         label: '首页',     key: 'home'    },
+  { href: '/policy',   label: '政策解读', key: 'policy'  },
+  { href: '/heritage', label: '非遗助残', key: 'heritage'},
+  { href: '/news',     label: '咨询中心', key: 'news'    },
+  { href: '/about',    label: '关于我们', key: 'about'   },
+];
+---
+
+<header class="sticky top-0 z-50 bg-warm-bg/95 backdrop-blur-sm border-b border-primary-100 shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 md:h-20">
+
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center shadow-warm group-hover:scale-105 transition-transform">
+          <svg viewBox="0 0 32 32" class="w-6 h-6 text-white fill-current">
+            <!-- Shadow puppet silhouette -->
+            <path d="M16 4c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-4 6l-2 8h2l1-4 3 3v5h2v-7l-3-3 1-2h4V8h-5l-3 2z"/>
+          </svg>
+        </div>
+        <div class="hidden sm:block">
+          <div class="font-display text-lg text-warm-text leading-tight">非遗助残</div>
+          <div class="text-xs text-warm-muted">综合信息服务平台</div>
+        </div>
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class="hidden md:flex items-center gap-1">
+        {navItems.map(({ href, label, key }) => (
+          <a
+            href={href}
+            class={`nav-link px-4 py-2 rounded-lg text-sm ${currentPage === key ? 'text-primary-500 bg-primary-50 font-semibold' : 'hover:bg-primary-50'}`}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+
+      <!-- CTA + mobile toggle -->
+      <div class="flex items-center gap-3">
+        <a href="/heritage#apply" class="hidden sm:inline-flex btn-primary text-sm py-2 px-4">
+          立即报名
+        </a>
+        <!-- Mobile hamburger -->
+        <button id="menu-toggle" aria-label="打开菜单" class="md:hidden p-2 rounded-lg hover:bg-primary-50 transition-colors">
+          <svg class="w-6 h-6 text-warm-text" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path id="icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            <path id="icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden md:hidden border-t border-primary-100 bg-warm-bg">
+    <div class="px-4 py-3 space-y-1">
+      {navItems.map(({ href, label, key }) => (
+        <a
+          href={href}
+          class={`block px-4 py-3 rounded-xl font-medium transition-colors ${currentPage === key ? 'bg-primary-100 text-primary-600' : 'text-warm-text hover:bg-primary-50'}`}
+        >
+          {label}
+        </a>
+      ))}
+      <a href="/heritage#apply" class="block mt-2 btn-primary text-center">立即报名</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle')!;
+  const menu   = document.getElementById('mobile-menu')!;
+  const iconOpen  = document.getElementById('icon-open')!;
+  const iconClose = document.getElementById('icon-close')!;
+
+  toggle.addEventListener('click', () => {
+    const isOpen = !menu.classList.contains('hidden');
+    menu.classList.toggle('hidden', isOpen);
+    iconOpen.classList.toggle('hidden', !isOpen);
+    iconClose.classList.toggle('hidden', isOpen);
+  });
+</script>

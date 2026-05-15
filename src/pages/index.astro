@@ -1,0 +1,207 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="首页" currentPage="home">
+
+  <!-- ===== HERO ===== -->
+  <section class="relative overflow-hidden min-h-[88vh] flex items-center pattern-bg">
+    <!-- Decorative blobs -->
+    <div class="ink-circle w-96 h-96 bg-primary-400 top-0 -right-20"></div>
+    <div class="ink-circle w-64 h-64 bg-accent top-40 right-20"></div>
+    <div class="ink-circle w-80 h-80 bg-primary-300 bottom-0 -left-20"></div>
+
+    <!-- Decorative pattern -->
+    <div class="absolute inset-0 opacity-5" style="background-image: url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23e86f33' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 grid md:grid-cols-2 gap-12 items-center">
+      <!-- Text -->
+      <div class="animate-slide-up">
+        <div class="inline-flex items-center gap-2 bg-primary-100 text-primary-700 text-sm font-medium px-4 py-1.5 rounded-full mb-6">
+          <span class="w-2 h-2 rounded-full bg-primary-500 animate-pulse"></span>
+          非物质文化遗产 × 助残公益
+        </div>
+        <h1 class="font-display text-4xl md:text-5xl lg:text-6xl text-warm-text leading-tight mb-6">
+          以技艺之光<br/>
+          <span class="text-primary-500">照亮生命之路</span>
+        </h1>
+        <p class="text-warm-muted text-lg leading-relaxed mb-8 max-w-lg">
+          搭建非遗技艺与残障人士之间的桥梁，让千年传承的非物质文化遗产成为赋能残障群体的力量，共创包容美好的社会。
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="/heritage#apply" class="btn-primary text-base px-8 py-4">残障人士报名参与</a>
+          <a href="/heritage#enterprise" class="btn-outline text-base px-8 py-4">企业合作加入</a>
+        </div>
+        <!-- Stats row -->
+        <div class="mt-12 grid grid-cols-3 gap-6">
+          {[
+            { num: '50+', label: '非遗技艺项目' },
+            { num: '200+', label: '受益残障人士' },
+            { num: '10+', label: '合作机构' },
+          ].map(s => (
+            <div class="text-center">
+              <div class="font-display text-3xl text-primary-500">{s.num}</div>
+              <div class="text-sm text-warm-muted mt-1">{s.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Hero visual -->
+      <div class="hidden md:flex justify-center relative">
+        <div class="relative w-80 h-80 lg:w-96 lg:h-96">
+          <!-- Main card -->
+          <div class="absolute inset-0 rounded-3xl bg-gradient-to-br from-primary-100 to-accent-light border border-primary-200 flex items-center justify-center">
+            <div class="text-center p-8">
+              <!-- Shadow puppet icon large -->
+              <svg viewBox="0 0 120 160" class="w-40 h-48 mx-auto" fill="none">
+                <!-- Simplified shadow puppet (皮影人物) -->
+                <ellipse cx="60" cy="20" rx="14" ry="14" fill="#E86F33" opacity="0.9"/>
+                <!-- Body -->
+                <path d="M45 34 Q60 30 75 34 L80 80 Q60 75 40 80 Z" fill="#E86F33" opacity="0.85"/>
+                <!-- Left arm -->
+                <path d="M45 50 Q20 60 15 80" stroke="#E86F33" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.8"/>
+                <!-- Right arm extended up (holding a puppet rod) -->
+                <path d="M75 50 Q95 40 100 20" stroke="#E86F33" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.8"/>
+                <!-- Rod -->
+                <line x1="100" y1="20" x2="110" y2="5" stroke="#C85520" stroke-width="3" stroke-linecap="round"/>
+                <!-- Left leg -->
+                <path d="M52 78 Q45 110 40 140" stroke="#E86F33" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.85"/>
+                <!-- Right leg -->
+                <path d="M68 78 Q75 110 80 140" stroke="#E86F33" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.85"/>
+              </svg>
+              <div class="font-display text-xl text-warm-text mt-2">皮影翩迁艺有继</div>
+              <div class="text-sm text-warm-muted mt-1">非遗助残爱无疆</div>
+            </div>
+          </div>
+          <!-- Floating badge 1 -->
+          <div class="absolute -top-4 -right-4 bg-white rounded-2xl shadow-warm p-3 border border-primary-100">
+            <div class="text-xs text-warm-muted">最新活动</div>
+            <div class="text-sm font-semibold text-warm-text mt-0.5">皮影技艺培训</div>
+          </div>
+          <!-- Floating badge 2 -->
+          <div class="absolute -bottom-4 -left-4 bg-accent rounded-2xl shadow-warm p-3">
+            <div class="text-xs text-amber-800">合作机构</div>
+            <div class="text-sm font-semibold text-amber-900 mt-0.5">龙在天皮影基地</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LATEST NEWS ===== -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between mb-10">
+        <h2 class="section-title text-left after:mx-0">最新动态</h2>
+        <a href="/news" class="text-primary-500 hover:text-primary-600 text-sm font-medium flex items-center gap-1">
+          查看全部
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {[
+          { date: '2024-11-20', tag: '活动资讯', title: '温馨家园皮影助残项目启动仪式圆满举行', img: '' },
+          { date: '2024-11-05', tag: '行业资讯', title: '国家非遗保护政策新举措：助残帮扶再添力', img: '' },
+          { date: '2024-10-28', tag: '活动资讯', title: '第二期皮影技艺残障学员成果展示活动成功举办', img: '' },
+        ].map(item => (
+          <a href="/news" class="card-warm overflow-hidden group">
+            <!-- Image placeholder -->
+            <div class="h-40 bg-gradient-to-br from-primary-100 to-accent-light flex items-center justify-center">
+              <svg viewBox="0 0 60 40" class="w-16 h-12 text-primary-300" fill="currentColor">
+                <rect width="60" height="40" rx="4" opacity="0.3"/>
+                <path d="M25 15 L35 25 L30 20 L20 30 H40 V10 H20 Z" opacity="0.5"/>
+              </svg>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="tag tag-orange">{item.tag}</span>
+                <span class="text-xs text-warm-muted">{item.date}</span>
+              </div>
+              <h3 class="font-medium text-warm-text group-hover:text-primary-500 transition-colors line-clamp-2">{item.title}</h3>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SUCCESS CASES ===== -->
+  <section class="py-20 pattern-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="section-title">成功案例</h2>
+        <p class="text-warm-muted mt-4 max-w-xl mx-auto">每一个学员的成长，都是非遗与助残融合的最好见证</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {[
+          { title: '皮影人生——张华的艺术之旅', type: '皮影戏', summary: '张华在视力障碍的情况下，通过触觉学习皮影制作，如今已成为传习所的助教，展示了生命的无限可能。' },
+          { title: '剪纸连心——李敏找到人生价值', type: '传统剪纸', summary: '李敏因肢体残疾一度陷入迷茫，在非遗剪纸班中重拾自信，其作品已在多个展览中展出。' },
+          { title: '编织梦想——王刚的新起点', type: '传统编织', summary: '王刚参加编织技艺培训后，不仅掌握了一门谋生技能，还帮助带动周边更多残障人士加入。' },
+        ].map(c => (
+          <div class="card-warm p-6">
+            <div class="h-36 rounded-xl bg-gradient-to-br from-primary-100 to-accent-light mb-4 flex items-center justify-center">
+              <span class="tag tag-yellow text-base">{c.type}</span>
+            </div>
+            <h3 class="font-display text-lg text-warm-text mb-2">{c.title}</h3>
+            <p class="text-sm text-warm-muted leading-relaxed">{c.summary}</p>
+            <a href="/news" class="mt-4 inline-flex items-center gap-1 text-primary-500 text-sm font-medium hover:gap-2 transition-all">
+              阅读详情
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW TO JOIN ===== -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="section-title">加入方式</h2>
+        <p class="text-warm-muted mt-4">无论是残障人士还是爱心企业，都欢迎您的加入</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <!-- Individual -->
+        <div class="card-warm p-8 text-center">
+          <div class="w-16 h-16 rounded-2xl bg-primary-100 flex items-center justify-center mx-auto mb-5">
+            <svg class="w-8 h-8 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl text-warm-text mb-3">残障人士报名</h3>
+          <p class="text-warm-muted text-sm mb-6 leading-relaxed">报名参加非遗技艺培训，学习皮影、剪纸等传统技艺，开启新的职业发展道路</p>
+          <a href="/heritage#apply" class="btn-primary w-full justify-center">前往报名表单</a>
+          <p class="text-xs text-warm-muted mt-3">也可发送邮件至 feiyizhucan@163.com</p>
+        </div>
+        <!-- Enterprise -->
+        <div class="card-warm p-8 text-center border-2 border-primary-200">
+          <div class="w-16 h-16 rounded-2xl bg-accent-light flex items-center justify-center mx-auto mb-5">
+            <svg class="w-8 h-8 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl text-warm-text mb-3">企业合作招募</h3>
+          <p class="text-warm-muted text-sm mb-6 leading-relaxed">携带您的非遗技艺资源或合作意愿，一起推动非遗助残事业向前发展</p>
+          <a href="/heritage#enterprise" class="btn-accent w-full justify-center">前往合作申请</a>
+          <p class="text-xs text-warm-muted mt-3">也可发送邮件至 feiyizhucan@163.com</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PARTNERS ===== -->
+  <section class="py-16 bg-warm-bg border-t border-primary-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="text-sm text-warm-muted mb-6 uppercase tracking-widest">合作伙伴</div>
+      <div class="flex flex-wrap justify-center gap-6">
+        {['龙在天皮影基地', '房山区温馨家园'].map(p => (
+          <div class="bg-white px-8 py-4 rounded-2xl shadow-card border border-primary-100 font-medium text-warm-text hover:shadow-warm transition-all">
+            {p}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</Layout>

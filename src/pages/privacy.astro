@@ -1,0 +1,101 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="隐私政策" currentPage="">
+
+  <div class="bg-gradient-to-r from-primary-500 to-primary-600 text-white py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="font-display text-4xl mb-4">隐私政策</h1>
+      <p class="text-white/80">最后更新：2024年11月</p>
+    </div>
+  </div>
+
+  <section class="py-16 bg-warm-bg">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="card-warm p-8 md:p-12 prose prose-warm max-w-none">
+
+        <div class="bg-primary-50 rounded-xl p-5 border border-primary-200 mb-8">
+          <p class="text-warm-text text-sm leading-relaxed m-0">
+            非遗助残综合信息服务平台（以下简称"我们"）深知个人信息对您的重要性，并会尽全力保护您的个人信息安全可靠。我们致力于维护您对我们的信任，严格遵守以下隐私政策。
+          </p>
+        </div>
+
+        {[
+          {
+            title: '一、我们收集的信息',
+            content: [
+              '**报名表单信息**：当您通过我们的在线表单（残障人士报名、企业合作申请）提交信息时，我们会收集您提供的姓名、联系方式、残疾类别（如适用）、公司名称等信息，用于处理您的申请并与您联系。',
+              '**浏览信息**：我们可能通过访问统计工具（如Umami或Google Analytics）收集您访问本站时的匿名浏览数据，包括访问页面、停留时长等，用于改善网站体验，不涉及个人身份信息。',
+              '**主动提供的信息**：您通过邮件与我们联系时提供的信息。',
+            ],
+          },
+          {
+            title: '二、信息的使用方式',
+            content: [
+              '处理您的报名申请，安排后续培训或合作事宜；',
+              '与您沟通项目进展、活动通知等相关事项；',
+              '改善我们的服务和网站体验；',
+              '遵守法律法规的相关要求。',
+            ],
+          },
+          {
+            title: '三、信息的保护措施',
+            content: [
+              '我们采用行业标准的安全措施保护您的个人信息，防止未经授权的访问、披露、修改或销毁。',
+              '表单数据通过Netlify平台安全传输，并仅向必要的工作人员开放访问权限。',
+              '我们不会将您的个人信息出售或以商业目的提供给任何第三方。',
+            ],
+          },
+          {
+            title: '四、信息的共享',
+            content: [
+              '我们不会与任何第三方共享您的个人信息，以下情况除外：',
+              '经您明确同意；',
+              '为完成您申请的服务，需要与合作机构（如龙在天皮影基地、房山区温馨家园）共享必要信息；',
+              '依据法律法规的要求。',
+            ],
+          },
+          {
+            title: '五、您的权利',
+            content: [
+              '您有权要求查看、修改或删除我们持有的您的个人信息。如需行使上述权利，请发送邮件至 feiyizhucan@163.com，我们将在合理时间内予以响应。',
+            ],
+          },
+          {
+            title: '六、Cookie与统计',
+            content: [
+              '本网站可能使用基本的统计工具（匿名数据），不使用追踪用户行为的广告Cookie。您可在浏览器设置中管理Cookie偏好。',
+            ],
+          },
+          {
+            title: '七、政策更新',
+            content: [
+              '我们可能不时更新本隐私政策。如有重大变更，我们将在网站显著位置予以提示。建议您定期查阅本政策。',
+            ],
+          },
+          {
+            title: '八、联系我们',
+            content: [
+              '如您对本隐私政策有任何疑问或意见，请通过以下方式联系我们：',
+              '📧 邮箱：feiyizhucan@163.com',
+              '📮 邮编：102488',
+            ],
+          },
+        ].map(section => (
+          <div class="mb-8">
+            <h2 class="font-display text-xl text-warm-text mb-4 pb-2 border-b border-primary-100">{section.title}</h2>
+            <ul class="space-y-3">
+              {section.content.map(para => (
+                <li class="text-warm-muted text-sm leading-relaxed flex gap-2">
+                  <span class="text-primary-400 mt-1 shrink-0">•</span>
+                  <span set:html={para.replace(/\*\*(.+?)\*\*/g, '<strong class="text-warm-text">$1</strong>')}></span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</Layout>

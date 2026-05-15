@@ -1,0 +1,133 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const timeline = [
+  { year: '2020', title: '平台创立', desc: '非遗助残综合信息服务平台正式成立，以推动非遗技艺与助残事业深度融合为使命。' },
+  { year: '2021', title: '首个合作项目启动', desc: '与龙在天皮影基地达成战略合作，启动首期皮影技艺残障人士培训项目。' },
+  { year: '2022', title: '房山区温馨家园合作', desc: '与房山区温馨家园签署长期合作协议，建立稳定的残障学员招募与服务渠道。' },
+  { year: '2023', title: '入选市级示范项目', desc: '非遗助残项目入选北京市非遗保护创新示范项目，累计培训残障学员逾百人。' },
+  { year: '2024', title: '平台全面升级', desc: '推出综合信息服务平台，整合政策、项目、培训资源，服务能力全面提升。' },
+];
+
+const honors = [
+  '2024年北京市非遗保护创新示范项目',
+  '2023年房山区助残工作先进集体',
+  '2023年北京市公益慈善优秀项目',
+  '2022年全国非遗保护优秀实践案例',
+];
+---
+<Layout title="关于我们" currentPage="about">
+
+  <div class="bg-gradient-to-r from-primary-500 to-primary-600 text-white py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="font-display text-4xl md:text-5xl mb-4">关于我们</h1>
+      <p class="text-white/80 text-lg max-w-xl mx-auto">以非遗传承为桥，以爱心公益为翼，共建包容美好社会</p>
+    </div>
+  </div>
+
+  <!-- Mission / Vision / Values -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="section-title">企业文化</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {[
+          { icon: '🎯', label: '使命', title: '搭建非遗与助残之间的桥梁', desc: '通过非物质文化遗产技艺传承，为残障人士提供职业技能培训与发展机会，让传统文化在新时代焕发生命力。' },
+          { icon: '🌟', label: '愿景', title: '打造融合发展的示范平台', desc: '成为全国最具影响力的非遗助残综合服务平台，推动非遗保护与助残事业协同共进、相互赋能。' },
+          { icon: '❤️', label: '价值观', title: '包容·传承·创新·赋能', desc: '以包容之心接纳每一位残障学员，以传承之责守护非遗精粹，以创新之力探索融合路径，以赋能之效实现共同价值。' },
+        ].map(item => (
+          <div class="card-warm p-8 text-center">
+            <div class="text-5xl mb-4">{item.icon}</div>
+            <div class="tag tag-orange mb-3">{item.label}</div>
+            <h3 class="font-display text-xl text-warm-text mb-3">{item.title}</h3>
+            <p class="text-warm-muted text-sm leading-relaxed">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="py-20 pattern-bg">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="section-title">发展历程</h2>
+      </div>
+      <div class="relative">
+        <!-- Vertical line -->
+        <div class="absolute left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary-400 to-transparent -translate-x-1/2"></div>
+
+        <div class="space-y-10">
+          {timeline.map((item, i) => (
+            <div class={`relative flex ${i % 2 === 0 ? 'flex-row' : 'flex-row-reverse'} items-center gap-8`}>
+              <!-- Card -->
+              <div class={`w-5/12 card-warm p-6 ${i % 2 === 0 ? 'text-right' : 'text-left'}`}>
+                <div class="font-display text-2xl text-primary-500 mb-1">{item.year}</div>
+                <h3 class="font-semibold text-warm-text mb-2">{item.title}</h3>
+                <p class="text-sm text-warm-muted leading-relaxed">{item.desc}</p>
+              </div>
+              <!-- Dot -->
+              <div class="absolute left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-primary-500 border-4 border-white shadow-warm z-10"></div>
+              <!-- Empty spacer -->
+              <div class="w-5/12"></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Honors -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="section-title">企业荣誉</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {honors.map((h, i) => (
+          <div class="card-warm p-6 text-center">
+            <div class="w-12 h-12 rounded-xl bg-accent-light flex items-center justify-center mx-auto mb-4">
+              <svg class="w-6 h-6 text-amber-600" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            </div>
+            <div class="text-sm font-medium text-warm-text leading-snug">{h}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Join us -->
+  <section id="join" class="py-20 bg-gradient-to-br from-primary-500 to-primary-700 text-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="font-display text-3xl md:text-4xl mb-4">加入我们</h2>
+      <p class="text-white/80 mb-10 text-lg">无论您是残障人士、非遗传承人、爱心企业还是社会志愿者，我们都欢迎您的参与</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        {[
+          { icon: '📧', label: '联系邮箱', value: 'feiyizhucan@163.com', link: 'mailto:feiyizhucan@163.com' },
+          { icon: '📍', label: '服务地区', value: '北京市房山区', link: null },
+          { icon: '📮', label: '邮政编码', value: '102488', link: null },
+        ].map(c => (
+          <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
+            <div class="text-3xl mb-3">{c.icon}</div>
+            <div class="text-white/70 text-sm mb-1">{c.label}</div>
+            {c.link ? (
+              <a href={c.link} class="text-white font-semibold hover:text-accent transition-colors break-all">{c.value}</a>
+            ) : (
+              <div class="text-white font-semibold">{c.value}</div>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/heritage#apply" class="btn-accent px-8 py-4 text-base">残障人士报名</a>
+        <a href="/heritage#enterprise" class="border-2 border-white text-white hover:bg-white hover:text-primary-600 font-medium px-8 py-4 rounded-xl transition-all">企业合作申请</a>
+      </div>
+    </div>
+  </section>
+
+</Layout>

@@ -1,0 +1,164 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout title="政策列表" currentPage="policy">
+
+  <div class="bg-gradient-to-r from-primary-500 to-primary-600 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2 text-white/70 text-sm mb-3">
+        <a href="/policy" class="hover:text-white">政策解读</a>
+        <span>/</span>
+        <span class="text-white">全部政策</span>
+      </div>
+      <h1 class="font-display text-3xl md:text-4xl">政策文件库</h1>
+    </div>
+  </div>
+
+  <section class="py-12 bg-warm-bg min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Search & Filter bar -->
+      <div class="card-warm p-6 mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div class="md:col-span-2">
+            <label class="form-label">关键词搜索</label>
+            <div class="relative">
+              <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-warm-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+              <input id="search-input" type="text" placeholder="输入政策名称、发文单位..." class="form-input pl-10" />
+            </div>
+          </div>
+          <div>
+            <label class="form-label">政策类别</label>
+            <select id="cat-filter" class="form-input">
+              <option value="">全部类别</option>
+              <option value="disability">助残扶助政策</option>
+              <option value="heritage">非遗优惠政策</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">地区</label>
+            <select id="region-filter" class="form-input">
+              <option value="">全部地区</option>
+              <option value="国家级">国家级</option>
+              <option value="北京市">北京市</option>
+              <option value="房山区">房山区</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+          <div>
+            <label class="form-label">年份</label>
+            <select id="year-filter" class="form-input">
+              <option value="">全部年份</option>
+              <option value="2024">2024</option>
+              <option value="2023">2023</option>
+              <option value="2022">2022</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <button id="reset-btn" class="btn-outline w-full justify-center">重置筛选</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results count -->
+      <div class="flex items-center justify-between mb-4">
+        <span id="result-count" class="text-sm text-warm-muted">共找到 <span id="count-num" class="font-semibold text-warm-text">10</span> 条政策</span>
+      </div>
+
+      <!-- Policy list -->
+      <div id="policy-list" class="space-y-3">
+        <!-- Items injected by JS -->
+      </div>
+
+      <!-- Empty state -->
+      <div id="empty-state" class="hidden text-center py-20">
+        <div class="text-warm-muted text-6xl mb-4">📋</div>
+        <div class="text-warm-text font-medium text-lg">未找到相关政策</div>
+        <div class="text-warm-muted text-sm mt-2">请尝试调整筛选条件</div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+const policies = [
+  { id: 1, title: '关于加强残疾人职业技能培训工作的通知', date: '2024-09-15', region: '国家级', category: 'disability', issuer: '国家残联', text: '鼓励各地积极开展残疾人职业技能提升行动，结合传统技艺传承开展培训项目…' },
+  { id: 2, title: '2024年残疾人就业创业补贴政策汇编', date: '2024-08-20', region: '北京市', category: 'disability', issuer: '北京市残联', text: '北京市持续完善残疾人就业支持体系，推出多项创业补贴政策…' },
+  { id: 3, title: '残疾人参与职业技能竞赛激励办法', date: '2024-07-10', region: '国家级', category: 'disability', issuer: '人力资源部', text: '在全国职业技能竞赛中设立残疾人专项赛道，给予获奖选手奖励…' },
+  { id: 4, title: '推进残疾人融合就业工作实施方案', date: '2024-06-05', region: '北京市', category: 'disability', issuer: '北京市人社局', text: '推动用人单位按比例安置残疾人，探索分散按比例就业新模式…' },
+  { id: 5, title: '残疾人托养服务补贴管理办法', date: '2024-05-18', region: '房山区', category: 'disability', issuer: '房山区民政局', text: '完善托养服务体系，提升残疾人生活质量及社会参与程度…' },
+  { id: 6, title: '国家非物质文化遗产保护专项资金使用管理办法', date: '2024-10-01', region: '国家级', category: 'heritage', issuer: '文化和旅游部', text: '规范非遗专项资金使用，支持传承基地建设、传承人补贴及推广活动…' },
+  { id: 7, title: '关于推进非遗与旅游深度融合发展的指导意见', date: '2024-09-03', region: '国家级', category: 'heritage', issuer: '文化和旅游部', text: '鼓励将非遗体验纳入旅游产品，打造非遗主题旅游线路…' },
+  { id: 8, title: '非遗传承人认定及补贴管理规定', date: '2024-07-22', region: '北京市', category: 'heritage', issuer: '北京市文旅局', text: '完善北京市非遗传承人认定标准，提高传承人生活补贴标准…' },
+  { id: 9, title: '非遗传习所建设标准及补助办法', date: '2024-06-30', region: '北京市', category: 'heritage', issuer: '北京市文旅局', text: '规定传习所建设面积、配套设施等基本标准，给予建设补贴…' },
+  { id: 10, title: '非遗进校园实施方案及配套政策', date: '2024-05-01', region: '房山区', category: 'heritage', issuer: '房山区教委', text: '将非遗技艺纳入学校美育课程，支持非遗传承人进校园授课…' },
+];
+
+const searchInput = document.getElementById('search-input') as HTMLInputElement;
+const catFilter   = document.getElementById('cat-filter') as HTMLSelectElement;
+const regionFilter = document.getElementById('region-filter') as HTMLSelectElement;
+const yearFilter  = document.getElementById('year-filter') as HTMLSelectElement;
+const resetBtn    = document.getElementById('reset-btn')!;
+const listEl      = document.getElementById('policy-list')!;
+const emptyState  = document.getElementById('empty-state')!;
+const countNum    = document.getElementById('count-num')!;
+
+// Read URL params
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get('cat')) catFilter.value = urlParams.get('cat')!;
+
+function render() {
+  const q   = searchInput.value.trim().toLowerCase();
+  const cat = catFilter.value;
+  const reg = regionFilter.value;
+  const yr  = yearFilter.value;
+
+  const filtered = policies.filter(p => {
+    if (q && !p.title.toLowerCase().includes(q) && !p.issuer.toLowerCase().includes(q)) return false;
+    if (cat && p.category !== cat) return false;
+    if (reg && p.region !== reg) return false;
+    if (yr && !p.date.startsWith(yr)) return false;
+    return true;
+  }).sort((a, b) => b.date.localeCompare(a.date));
+
+  countNum.textContent = String(filtered.length);
+  if (!filtered.length) {
+    listEl.innerHTML = '';
+    emptyState.classList.remove('hidden');
+    return;
+  }
+  emptyState.classList.add('hidden');
+
+  const catLabel = (c: string) => c === 'disability' ? '助残扶助政策' : '非遗优惠政策';
+  const catColor = (c: string) => c === 'disability' ? 'tag-orange' : 'tag-yellow';
+
+  listEl.innerHTML = filtered.map(p => `
+    <div class="card-warm p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+      <div class="flex-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="tag ${catColor(p.category)}">${catLabel(p.category)}</span>
+          <span class="tag bg-gray-100 text-gray-600">${p.region}</span>
+          <span class="text-xs text-warm-muted">发文单位：${p.issuer}</span>
+        </div>
+        <h3 class="font-medium text-warm-text hover:text-primary-500 transition-colors">${p.title}</h3>
+        <p class="text-sm text-warm-muted mt-1 line-clamp-2">${p.text}</p>
+      </div>
+      <div class="flex flex-col sm:items-end gap-2 shrink-0">
+        <span class="text-sm text-warm-muted">${p.date}</span>
+        <a href="#" target="_blank" class="btn-outline text-xs py-1.5 px-3">原文链接 ↗</a>
+      </div>
+    </div>
+  `).join('');
+}
+
+[searchInput, catFilter, regionFilter, yearFilter].forEach(el => el.addEventListener('input', render));
+resetBtn.addEventListener('click', () => {
+  searchInput.value = catFilter.value = regionFilter.value = yearFilter.value = '';
+  render();
+});
+
+render();
+</script>

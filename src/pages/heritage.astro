@@ -1,0 +1,273 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="非遗助残" currentPage="heritage">
+
+  <!-- Page header -->
+  <div class="relative bg-gradient-to-br from-primary-500 via-primary-600 to-amber-600 text-white py-16 overflow-hidden">
+    <div class="ink-circle w-64 h-64 bg-white/10 top-0 right-0"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
+      <div class="inline-flex items-center gap-2 bg-white/15 text-white/90 text-sm px-4 py-1.5 rounded-full mb-5">
+        <span>🎭</span> 非遗技艺 · 赋能生命
+      </div>
+      <h1 class="font-display text-4xl md:text-5xl mb-4">非遗助残项目</h1>
+      <p class="text-white/80 text-lg max-w-2xl mx-auto leading-relaxed">
+        "皮影翩迁艺有继，非遗助残爱无疆"——通过非物质文化遗产传承，为残障人士开辟职业发展新道路
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== 3.3.1 PROJECT INTRO ===== -->
+  <section id="project" class="py-20 bg-warm-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <!-- Project visual -->
+        <div class="relative">
+          <div class="rounded-3xl bg-gradient-to-br from-primary-100 to-accent-light p-10 border border-primary-200 shadow-warm-lg">
+            <div class="text-center">
+              <div class="font-display text-2xl text-primary-700 mb-2">皮影翩迁艺有继</div>
+              <div class="font-display text-2xl text-warm-text mb-6">非遗助残爱无疆</div>
+              <!-- Shadow puppet visual -->
+              <svg viewBox="0 0 200 200" class="w-48 h-48 mx-auto">
+                <ellipse cx="100" cy="35" rx="22" ry="22" fill="#E86F33" opacity="0.9"/>
+                <path d="M78 58 Q100 50 122 58 L128 120 Q100 112 72 120 Z" fill="#E86F33" opacity="0.85"/>
+                <path d="M78 80 Q50 95 40 125" stroke="#E86F33" stroke-width="12" stroke-linecap="round" fill="none" opacity="0.8"/>
+                <path d="M122 80 Q150 65 160 40" stroke="#E86F33" stroke-width="12" stroke-linecap="round" fill="none" opacity="0.8"/>
+                <line x1="160" y1="40" x2="170" y2="20" stroke="#C85520" stroke-width="4" stroke-linecap="round"/>
+                <path d="M88 118 Q78 160 70 190" stroke="#E86F33" stroke-width="14" stroke-linecap="round" fill="none" opacity="0.85"/>
+                <path d="M112 118 Q122 160 130 190" stroke="#E86F33" stroke-width="14" stroke-linecap="round" fill="none" opacity="0.85"/>
+              </svg>
+              <div class="mt-4 flex flex-wrap justify-center gap-2">
+                <span class="tag tag-orange">温馨家园皮影助残</span>
+                <span class="tag tag-yellow">龙在天皮影基地</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project description -->
+        <div>
+          <h2 class="font-display text-3xl text-warm-text mb-6">当前助残项目介绍</h2>
+          <div class="prose prose-warm space-y-4 text-warm-muted leading-relaxed">
+            <p>
+              本项目由<strong class="text-warm-text">龙在天皮影基地</strong>与<strong class="text-warm-text">房山区温馨家园</strong>联合发起，以传统皮影戏为载体，面向残障人士开展系统性技艺培训，帮助学员掌握皮影制作与表演技能，开辟全新的职业发展路径。
+            </p>
+            <p>
+              皮影戏作为国家级非物质文化遗产，具有独特的艺术价值与文化内涵。参与培训的残障学员不仅能学习传统技艺，更能在创作过程中重建自信，实现个人价值。
+            </p>
+            <div class="grid grid-cols-2 gap-4 my-6">
+              {[
+                { icon: '🎭', label: '技艺类型', value: '皮影制作与表演' },
+                { icon: '📅', label: '培训周期', value: '每期12周' },
+                { icon: '👥', label: '每期学员', value: '约20名' },
+                { icon: '📍', label: '培训地点', value: '房山区温馨家园' },
+              ].map(item => (
+                <div class="bg-white rounded-xl p-4 border border-primary-100">
+                  <div class="text-2xl mb-1">{item.icon}</div>
+                  <div class="text-xs text-warm-muted">{item.label}</div>
+                  <div class="font-semibold text-warm-text text-sm">{item.value}</div>
+                </div>
+              ))}
+            </div>
+            <div class="bg-primary-50 rounded-xl p-4 border border-primary-200">
+              <h4 class="font-semibold text-warm-text mb-2">报名要求</h4>
+              <ul class="text-sm text-warm-muted space-y-1">
+                <li>• 具有中国户籍，持有残疾人证</li>
+                <li>• 年龄 18-55 周岁，身体状况适合参与培训</li>
+                <li>• 对非遗技艺有兴趣，愿意坚持完成培训</li>
+                <li>• 无其他特殊技能要求，零基础可报名</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3.3.1 APPLY FORM ===== -->
+  <section id="apply" class="py-20 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <h2 class="section-title">残障人士报名</h2>
+        <p class="text-warm-muted mt-4">填写以下信息，我们将尽快与您联系</p>
+      </div>
+      <div class="card-warm p-8">
+        <form name="apply-form" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="space-y-5">
+          <input type="hidden" name="form-name" value="apply-form" />
+          <p class="hidden"><label>Don't fill this out: <input name="bot-field" /></label></p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="form-label" for="apply-name">姓名 <span class="text-primary-500">*</span></label>
+              <input id="apply-name" name="name" type="text" required placeholder="请输入您的姓名" class="form-input" />
+            </div>
+            <div>
+              <label class="form-label" for="apply-contact">联系方式 <span class="text-primary-500">*</span></label>
+              <input id="apply-contact" name="contact" type="text" required placeholder="手机号或微信号" class="form-input" />
+            </div>
+          </div>
+
+          <div>
+            <label class="form-label" for="apply-disability">残疾类别 <span class="text-primary-500">*</span></label>
+            <select id="apply-disability" name="disability_type" required class="form-input">
+              <option value="">请选择残疾类别</option>
+              <option>视力残疾</option>
+              <option>听力残疾</option>
+              <option>言语残疾</option>
+              <option>肢体残疾</option>
+              <option>智力残疾</option>
+              <option>精神残疾</option>
+              <option>多重残疾</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="form-label" for="apply-intro">自我推荐</label>
+            <textarea id="apply-intro" name="self_intro" rows="4" placeholder="请简要介绍自己的情况、学习意愿或特长（可选）" class="form-input resize-none"></textarea>
+          </div>
+
+          <div class="bg-accent-light rounded-xl p-4 text-sm text-amber-800 border border-amber-200">
+            <strong>📎 附件说明：</strong>如需上传残疾人证等材料，请提交表单后，将附件发送至
+            <a href="mailto:feiyizhucan@163.com" class="font-semibold underline">feiyizhucan@163.com</a>
+          </div>
+
+          <button type="submit" class="btn-primary w-full justify-center text-base py-4">
+            提交报名申请
+          </button>
+        </form>
+
+        <!-- Success message (shown after Netlify redirect) -->
+        <div id="apply-success" class="hidden text-center py-8">
+          <div class="text-5xl mb-4">🎉</div>
+          <h3 class="font-display text-xl text-warm-text mb-2">报名成功！</h3>
+          <p class="text-warm-muted text-sm">我们已收到您的申请，将在3个工作日内与您联系。如有附件请发送至 feiyizhucan@163.com</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3.3.2 ENTERPRISE FORM ===== -->
+  <section id="enterprise" class="py-20 pattern-bg">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <h2 class="section-title">企业招募</h2>
+        <p class="text-warm-muted mt-4">携带非遗资源加入我们，共同推动助残事业发展</p>
+      </div>
+      <div class="card-warm p-8">
+        <form name="enterprise-form" method="POST" data-netlify="true" netlify-honeypot="bot-field-e" class="space-y-5">
+          <input type="hidden" name="form-name" value="enterprise-form" />
+          <p class="hidden"><label>Don't fill this out: <input name="bot-field-e" /></label></p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="form-label" for="ent-company">公司/机构名称 <span class="text-primary-500">*</span></label>
+              <input id="ent-company" name="company" type="text" required placeholder="请输入公司名称" class="form-input" />
+            </div>
+            <div>
+              <label class="form-label" for="ent-contact">联系人姓名 <span class="text-primary-500">*</span></label>
+              <input id="ent-contact" name="contact_person" type="text" required placeholder="请输入联系人姓名" class="form-input" />
+            </div>
+          </div>
+
+          <div>
+            <label class="form-label" for="ent-phone">联系方式 <span class="text-primary-500">*</span></label>
+            <input id="ent-phone" name="contact" type="text" required placeholder="手机号或邮箱" class="form-input" />
+          </div>
+
+          <div>
+            <label class="form-label" for="ent-type">非遗类型</label>
+            <input id="ent-type" name="heritage_type" type="text" placeholder="如：皮影戏、剪纸、刺绣、陶瓷…" class="form-input" />
+          </div>
+
+          <div>
+            <label class="form-label" for="ent-intent">合作意向</label>
+            <textarea id="ent-intent" name="cooperation_intent" rows="4" placeholder="请描述您的合作意向、可提供资源或期望合作形式（可选）" class="form-input resize-none"></textarea>
+          </div>
+
+          <div class="bg-accent-light rounded-xl p-4 text-sm text-amber-800 border border-amber-200">
+            <strong>📎 附件说明：</strong>如需提交公司资质等材料，请在提交后发送至
+            <a href="mailto:feiyizhucan@163.com" class="font-semibold underline">feiyizhucan@163.com</a>
+          </div>
+
+          <button type="submit" class="btn-accent w-full justify-center text-base py-4">
+            提交合作申请
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3.3.3 TEACHING VIDEOS ===== -->
+  <section id="videos" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="section-title">培训教学视频</h2>
+        <p class="text-warm-muted mt-4">残疾人非遗技能培训系列课程</p>
+      </div>
+
+      <!-- Video grid -->
+      <div id="video-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {[
+          { title: '皮影基础：皮料处理与打磨', date: '2024-11-01', desc: '从皮料选择到打磨处理，掌握皮影制作第一步', embed: 'https://www.bilibili.com/embed/placeholder' },
+          { title: '皮影进阶：雕刻技法详解', date: '2024-10-20', desc: '精细雕刻技法，让皮影人物活灵活现', embed: '' },
+          { title: '皮影着色：传统颜料与上色', date: '2024-10-10', desc: '学习传统植物颜料的调配与着色方法', embed: '' },
+          { title: '皮影表演：基本动作与操控', date: '2024-09-28', desc: '掌握皮影操控杆的基本使用与配合技巧', embed: '' },
+          { title: '皮影故事：传统剧目赏析', date: '2024-09-15', desc: '了解经典皮影剧目，丰富表演内容', embed: '' },
+          { title: '成品展示：学员作品点评', date: '2024-09-05', desc: '优秀学员作品集中展示与老师点评', embed: '' },
+        ].map(v => (
+          <div class="card-warm overflow-hidden">
+            <!-- Video embed or placeholder -->
+            <div class="relative h-44 bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
+              {v.embed ? (
+                <iframe src={v.embed} class="absolute inset-0 w-full h-full" allowfullscreen />
+              ) : (
+                <div class="text-center">
+                  <div class="w-14 h-14 rounded-full bg-primary-500/90 flex items-center justify-center mx-auto mb-2 cursor-pointer hover:bg-primary-600 transition-colors">
+                    <svg class="w-6 h-6 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  </div>
+                  <div class="text-xs text-gray-500">点击播放</div>
+                </div>
+              )}
+            </div>
+            <div class="p-4">
+              <h3 class="font-medium text-warm-text text-sm mb-1 line-clamp-1">{v.title}</h3>
+              <p class="text-xs text-warm-muted mb-2 line-clamp-2">{v.desc}</p>
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-warm-muted">{v.date}</span>
+                <span class="tag tag-orange text-xs">皮影技艺</span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Pagination placeholder -->
+      <div class="flex justify-center gap-2 mt-10">
+        <button class="w-10 h-10 rounded-xl bg-primary-500 text-white font-medium text-sm">1</button>
+        <button class="w-10 h-10 rounded-xl border border-primary-200 text-warm-muted hover:bg-primary-50 text-sm">2</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3.3.4 PLACEHOLDER SECTIONS ===== -->
+  <section class="py-16 bg-warm-bg border-t border-primary-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {[
+          { icon: '🤝', title: '志愿服务', desc: '召集爱心志愿者，参与助残非遗传播与推广活动' },
+          { icon: '🎨', title: '共创设计', desc: '联合残障学员与设计师，共同创作非遗文创产品' },
+        ].map(s => (
+          <div class="card-warm p-8 text-center opacity-60 relative overflow-hidden">
+            <div class="absolute top-3 right-3 bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">敬请期待</div>
+            <div class="text-4xl mb-3">{s.icon}</div>
+            <h3 class="font-display text-xl text-warm-text mb-2">{s.title}</h3>
+            <p class="text-warm-muted text-sm">{s.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</Layout>

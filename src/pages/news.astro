@@ -1,0 +1,126 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const activities = [
+  { id: 1, title: '温馨家园皮影助残项目启动仪式圆满举行', date: '2024-11-20', summary: '项目启动仪式在房山区温馨家园举行，多位残障学员现场体验皮影制作，反响热烈。' },
+  { id: 2, title: '第二期皮影技艺残障学员成果展示活动', date: '2024-10-28', summary: '经过12周的系统培训，第二期21名残障学员公开展示了他们的皮影作品，获得与会者一致好评。' },
+  { id: 3, title: '非遗助残志愿者招募活动启动', date: '2024-09-15', summary: '面向社会广泛招募志愿者，参与非遗助残项目的教学辅助和推广工作。' },
+  { id: 4, title: '皮影文创产品首发仪式暨公益展览', date: '2024-08-30', summary: '由残障学员参与设计制作的皮影文创产品正式发布，展览引发社会广泛关注。' },
+  { id: 5, title: '非遗助残项目纳入市级示范工程', date: '2024-07-22', summary: '我平台非遗助残项目被北京市文旅局纳入非遗保护示范工程，进一步推动项目规范发展。' },
+];
+
+const industryNews = [
+  { id: 1, title: '国家发布《关于推进非遗与助残深度融合的指导意见》', date: '2024-11-05', summary: '文化和旅游部与国家残联联合发布政策，鼓励各地探索非遗助残融合发展新模式。' },
+  { id: 2, title: '联合国教科文组织发布非遗保护年度报告', date: '2024-10-15', summary: '报告重点关注非遗在社会融合与残障群体赋权方面的积极作用，中国案例获重点介绍。' },
+  { id: 3, title: '第九届全国残疾人艺术汇演非遗专场落幕', date: '2024-09-22', summary: '本届汇演首设非遗专场，来自全国各地的残障非遗传承人登台展示，引发广泛关注。' },
+  { id: 4, title: '北京市非遗保护中心举办助残专项培训', date: '2024-08-18', summary: '面向非遗传承人和社会机构的助残专项能力培训班开班，提升服务残障人士的专业水平。' },
+  { id: 5, title: '皮影戏列入国家非遗保护重点名录', date: '2024-07-10', summary: '传统皮影戏被纳入新一批国家级非遗重点保护名录，将获得更多专项资金支持。' },
+];
+---
+<Layout title="咨询中心" currentPage="news">
+
+  <div class="bg-gradient-to-r from-primary-500 to-primary-600 text-white py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="font-display text-4xl md:text-5xl mb-4">咨询中心</h1>
+      <p class="text-white/80 text-lg max-w-xl mx-auto">掌握非遗助残领域最新动态，了解平台过往活动</p>
+    </div>
+  </div>
+
+  <section class="py-16 bg-warm-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+        <!-- Activities -->
+        <div class="card-warm overflow-hidden">
+          <div class="bg-gradient-to-r from-primary-500 to-primary-600 p-5 text-white flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+              </div>
+              <h2 class="font-display text-xl">过往活动</h2>
+            </div>
+            <a href="/news/activities" class="text-white/80 hover:text-white text-sm flex items-center gap-1">
+              更多
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+
+          <!-- Scrolling image strip -->
+          <div class="h-36 bg-gradient-to-r from-primary-100 to-primary-50 overflow-hidden relative">
+            <div class="marquee-track flex gap-4 px-4 py-4" style="width: max-content;">
+              {[...Array(8)].map((_, i) => (
+                <div class="w-44 h-28 rounded-lg bg-white/80 border border-primary-200 flex items-center justify-center text-xs text-warm-muted shrink-0">
+                  活动图片 {(i % 4) + 1}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <ul class="divide-y divide-primary-50">
+            {activities.map(a => (
+              <li class="px-5 py-4 hover:bg-primary-50 transition-colors group">
+                <a href={`/news/activities/${a.id}`} class="flex items-start gap-3">
+                  <span class="w-2 h-2 rounded-full bg-primary-400 mt-2 shrink-0"></span>
+                  <div class="flex-1 min-w-0">
+                    <div class="text-sm font-medium text-warm-text group-hover:text-primary-600 transition-colors line-clamp-1">{a.title}</div>
+                    <div class="flex items-center gap-2 mt-1">
+                      <span class="text-xs text-warm-muted">{a.date}</span>
+                    </div>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Industry news -->
+        <div class="card-warm overflow-hidden">
+          <div class="bg-gradient-to-r from-amber-500 to-amber-600 p-5 text-white flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+                </svg>
+              </div>
+              <h2 class="font-display text-xl">行业重要资讯</h2>
+            </div>
+            <a href="/news/industry" class="text-white/80 hover:text-white text-sm flex items-center gap-1">
+              更多
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+
+          <!-- Scrolling image strip -->
+          <div class="h-36 bg-gradient-to-r from-amber-100 to-amber-50 overflow-hidden relative">
+            <div class="marquee-track flex gap-4 px-4 py-4" style="width: max-content; animation-duration: 25s;">
+              {[...Array(8)].map((_, i) => (
+                <div class="w-44 h-28 rounded-lg bg-white/80 border border-amber-200 flex items-center justify-center text-xs text-warm-muted shrink-0">
+                  资讯图片 {(i % 4) + 1}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <ul class="divide-y divide-amber-50">
+            {industryNews.map(n => (
+              <li class="px-5 py-4 hover:bg-amber-50 transition-colors group">
+                <a href={`/news/industry/${n.id}`} class="flex items-start gap-3">
+                  <span class="w-2 h-2 rounded-full bg-amber-400 mt-2 shrink-0"></span>
+                  <div class="flex-1 min-w-0">
+                    <div class="text-sm font-medium text-warm-text group-hover:text-amber-700 transition-colors line-clamp-1">{n.title}</div>
+                    <div class="flex items-center gap-2 mt-1">
+                      <span class="text-xs text-warm-muted">{n.date}</span>
+                    </div>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</Layout>

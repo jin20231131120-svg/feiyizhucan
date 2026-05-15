@@ -1,0 +1,78 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const activities = [
+  { id: 1, title: '温馨家园皮影助残项目启动仪式圆满举行', date: '2024-11-20', summary: '项目启动仪式在房山区温馨家园举行，多位残障学员现场体验皮影制作，反响热烈。', tag: '活动资讯' },
+  { id: 2, title: '第二期皮影技艺残障学员成果展示活动', date: '2024-10-28', summary: '经过12周的系统培训，第二期21名残障学员公开展示了他们的皮影作品，获得与会者一致好评。', tag: '成果展示' },
+  { id: 3, title: '非遗助残志愿者招募活动启动', date: '2024-09-15', summary: '面向社会广泛招募志愿者，参与非遗助残项目的教学辅助和推广工作。', tag: '招募' },
+  { id: 4, title: '皮影文创产品首发仪式暨公益展览', date: '2024-08-30', summary: '由残障学员参与设计制作的皮影文创产品正式发布，展览引发社会广泛关注。', tag: '展览' },
+  { id: 5, title: '非遗助残项目纳入市级示范工程', date: '2024-07-22', summary: '我平台非遗助残项目被北京市文旅局纳入非遗保护示范工程，进一步推动项目规范发展。', tag: '荣誉' },
+  { id: 6, title: '第一期皮影培训班学员毕业典礼', date: '2024-06-10', summary: '首期18名残障学员顺利完成皮影技艺培训，举办毕业典礼并颁发结业证书。', tag: '活动资讯' },
+];
+---
+<Layout title="过往活动" currentPage="news">
+  <div class="bg-gradient-to-r from-primary-500 to-primary-600 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2 text-white/70 text-sm mb-3">
+        <a href="/news" class="hover:text-white">咨询中心</a>
+        <span>/</span><span>过往活动</span>
+      </div>
+      <h1 class="font-display text-3xl md:text-4xl">过往活动</h1>
+    </div>
+  </div>
+
+  <section class="py-12 bg-warm-bg min-h-screen">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Search -->
+      <div class="card-warm p-5 mb-8">
+        <div class="flex gap-4">
+          <input id="act-search" type="text" placeholder="搜索活动标题…" class="form-input flex-1" />
+          <button id="act-reset" class="btn-outline px-5">重置</button>
+        </div>
+      </div>
+
+      <div id="act-list" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {activities.map(a => (
+          <article class="card-warm overflow-hidden act-item" data-title={a.title}>
+            <div class="h-36 bg-gradient-to-br from-primary-100 to-accent-light flex items-center justify-center text-xs text-warm-muted">
+              活动图片
+            </div>
+            <div class="p-5">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="tag tag-orange">{a.tag}</span>
+                <span class="text-xs text-warm-muted">{a.date}</span>
+              </div>
+              <h3 class="font-medium text-warm-text mb-2">{a.title}</h3>
+              <p class="text-sm text-warm-muted leading-relaxed line-clamp-2">{a.summary}</p>
+              <a href={`/news/activities/${a.id}`} class="mt-3 inline-flex items-center gap-1 text-primary-500 text-sm font-medium">
+                阅读详情 →
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div id="act-empty" class="hidden text-center py-20 text-warm-muted">暂无匹配活动</div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+const input = document.getElementById('act-search') as HTMLInputElement;
+const items = document.querySelectorAll('.act-item') as NodeListOf<HTMLElement>;
+const empty = document.getElementById('act-empty')!;
+
+function filter() {
+  const q = input.value.trim().toLowerCase();
+  let shown = 0;
+  items.forEach(el => {
+    const match = !q || el.dataset.title!.toLowerCase().includes(q);
+    el.classList.toggle('hidden', !match);
+    if (match) shown++;
+  });
+  empty.classList.toggle('hidden', shown > 0);
+}
+
+input.addEventListener('input', filter);
+document.getElementById('act-reset')!.addEventListener('click', () => { input.value = ''; filter(); });
+</script>

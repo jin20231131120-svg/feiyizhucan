@@ -1,0 +1,146 @@
+backend:
+  name: git-gateway
+  branch: main
+
+# Netlify Identity
+publish_mode: editorial_workflow
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+locale: zh
+
+collections:
+  # ======== 政策 ========
+  - name: "policies"
+    label: "政策文件"
+    folder: "content/policies"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "标题", name: "title", widget: "string" }
+      - { label: "发文单位", name: "issuer", widget: "string" }
+      - { label: "发布日期", name: "date", widget: "datetime", format: "YYYY-MM-DD" }
+      - label: "所属类别"
+        name: "category"
+        widget: "select"
+        options:
+          - { label: "助残扶助政策", value: "disability" }
+          - { label: "非遗优惠政策", value: "heritage" }
+      - label: "地区"
+        name: "region"
+        widget: "select"
+        options:
+          - { label: "国家级", value: "国家级" }
+          - { label: "北京市", value: "北京市" }
+          - { label: "房山区", value: "房山区" }
+          - { label: "其他", value: "其他" }
+      - { label: "原文链接", name: "source_url", widget: "string", required: false }
+      - { label: "政策封面图", name: "cover_image", widget: "image", required: false }
+      - { label: "政策解读文本", name: "body", widget: "markdown" }
+
+  # ======== 非遗助残项目 ========
+  - name: "project"
+    label: "助残项目介绍"
+    files:
+      - label: "当前助残项目"
+        name: "current_project"
+        file: "content/project.md"
+        fields:
+          - { label: "项目名称", name: "title", widget: "string" }
+          - { label: "项目副标题", name: "subtitle", widget: "string", required: false }
+          - { label: "项目封面图", name: "cover_image", widget: "image", required: false }
+          - { label: "项目介绍", name: "body", widget: "markdown" }
+          - { label: "报名要求", name: "requirements", widget: "markdown" }
+
+  # ======== 教学视频 ========
+  - name: "videos"
+    label: "教学视频"
+    folder: "content/videos"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "视频标题", name: "title", widget: "string" }
+      - { label: "视频简介", name: "description", widget: "text", required: false }
+      - { label: "嵌入代码（iframe src）", name: "embed_url", widget: "string", hint: "从B站/腾讯视频/YouTube获取嵌入链接" }
+      - { label: "上传时间", name: "date", widget: "datetime", format: "YYYY-MM-DD" }
+      - { label: "封面图片", name: "cover_image", widget: "image", required: false }
+      - label: "非遗类型标签"
+        name: "tag"
+        widget: "select"
+        default: "皮影技艺"
+        options: ["皮影技艺", "传统剪纸", "传统刺绣", "传统编织", "其他"]
+
+  # ======== 活动资讯 ========
+  - name: "activities"
+    label: "过往活动"
+    folder: "content/activities"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "标题", name: "title", widget: "string" }
+      - { label: "发布日期", name: "date", widget: "datetime", format: "YYYY-MM-DD" }
+      - { label: "封面图片", name: "cover_image", widget: "image", required: false }
+      - { label: "活动图片（多张）", name: "gallery", widget: "list", field: { label: "图片", name: "image", widget: "image" }, required: false }
+      - { label: "内容正文", name: "body", widget: "markdown" }
+      - { label: "视频嵌入链接", name: "video_embed", widget: "string", required: false }
+
+  # ======== 行业资讯 ========
+  - name: "industry_news"
+    label: "行业重要资讯"
+    folder: "content/news"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "标题", name: "title", widget: "string" }
+      - { label: "发布日期", name: "date", widget: "datetime", format: "YYYY-MM-DD" }
+      - { label: "封面图片", name: "cover_image", widget: "image", required: false }
+      - { label: "内容正文", name: "body", widget: "markdown" }
+      - { label: "外部原文链接", name: "source_url", widget: "string", required: false }
+
+  # ======== 成功案例 ========
+  - name: "cases"
+    label: "成功案例"
+    folder: "content/cases"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "案例标题", name: "title", widget: "string" }
+      - { label: "简介", name: "summary", widget: "text" }
+      - { label: "主图", name: "cover_image", widget: "image", required: false }
+      - label: "分类标签"
+        name: "category"
+        widget: "select"
+        options: ["皮影戏", "传统剪纸", "传统刺绣", "传统编织", "其他"]
+      - { label: "详情正文", name: "body", widget: "markdown" }
+      - { label: "视频嵌入链接", name: "video_embed", widget: "string", required: false }
+
+  # ======== 合作伙伴 ========
+  - name: "settings"
+    label: "网站设置"
+    files:
+      - label: "合作伙伴"
+        name: "partners"
+        file: "content/partners.md"
+        fields:
+          - label: "合作伙伴列表"
+            name: "partners"
+            widget: "list"
+            fields:
+              - { label: "名称", name: "name", widget: "string" }
+              - { label: "简介", name: "description", widget: "text", required: false }
+
+      - label: "关于我们"
+        name: "about"
+        file: "content/about.md"
+        fields:
+          - { label: "使命", name: "mission", widget: "markdown" }
+          - { label: "愿景", name: "vision", widget: "markdown" }
+          - { label: "价值观", name: "values", widget: "markdown" }
+          - { label: "发展历程", name: "timeline", widget: "markdown" }
+          - { label: "企业荣誉", name: "honors", widget: "markdown" }
+
+      - label: "隐私政策"
+        name: "privacy"
+        file: "content/privacy.md"
+        fields:
+          - { label: "隐私政策内容", name: "body", widget: "markdown" }

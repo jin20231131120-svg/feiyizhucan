@@ -1,0 +1,123 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Sample policy data (will come from CMS in production)
+const disabilityPolicies = [
+  { id: 1, title: '关于加强残疾人职业技能培训工作的通知', date: '2024-09-15', region: '国家级', category: 'disability', source: '#' },
+  { id: 2, title: '2024年残疾人就业创业补贴政策汇编', date: '2024-08-20', region: '北京市', category: 'disability', source: '#' },
+  { id: 3, title: '残疾人参与职业技能竞赛激励办法', date: '2024-07-10', region: '国家级', category: 'disability', source: '#' },
+  { id: 4, title: '推进残疾人融合就业工作实施方案', date: '2024-06-05', region: '北京市', category: 'disability', source: '#' },
+  { id: 5, title: '残疾人托养服务补贴管理办法', date: '2024-05-18', region: '房山区', category: 'disability', source: '#' },
+];
+
+const heritagePolicies = [
+  { id: 6, title: '国家非物质文化遗产保护专项资金使用管理办法', date: '2024-10-01', region: '国家级', category: 'heritage', source: '#' },
+  { id: 7, title: '关于推进非遗与旅游深度融合发展的指导意见', date: '2024-09-03', region: '国家级', category: 'heritage', source: '#' },
+  { id: 8, title: '非遗传承人认定及补贴管理规定', date: '2024-07-22', region: '北京市', category: 'heritage', source: '#' },
+  { id: 9, title: '非遗传习所建设标准及补助办法', date: '2024-06-30', region: '北京市', category: 'heritage', source: '#' },
+  { id: 10, title: '非遗进校园实施方案及配套政策', date: '2024-05-01', region: '房山区', category: 'heritage', source: '#' },
+];
+---
+<Layout title="政策解读" currentPage="policy">
+
+  <!-- Page header -->
+  <div class="bg-gradient-to-r from-primary-500 to-primary-600 text-white py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="font-display text-4xl md:text-5xl mb-4">政策解读</h1>
+      <p class="text-white/80 text-lg max-w-xl mx-auto">汇聚助残事业与非遗保护相关政策法规，助您及时掌握最新动态</p>
+    </div>
+  </div>
+
+  <!-- Policy panels -->
+  <section class="py-16 bg-warm-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+        <!-- Disability policies -->
+        <div class="card-warm overflow-hidden">
+          <div class="bg-gradient-to-r from-primary-500 to-primary-600 p-5 text-white flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                </svg>
+              </div>
+              <h2 class="font-display text-xl">助残事业扶助政策</h2>
+            </div>
+            <a href="/policy/all?cat=disability" class="text-white/80 hover:text-white text-sm flex items-center gap-1">
+              更多
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+          <!-- Image strip -->
+          <div class="h-36 overflow-hidden bg-gradient-to-r from-primary-100 to-primary-50 flex items-center justify-center gap-4 px-4">
+            {[1,2,3].map(i => (
+              <div class="w-40 h-28 shrink-0 rounded-lg bg-white/80 border border-primary-200 flex items-center justify-center text-xs text-warm-muted">
+                政策图片 {i}
+              </div>
+            ))}
+          </div>
+          <!-- Policy list -->
+          <ul class="divide-y divide-primary-50">
+            {disabilityPolicies.map(p => (
+              <li class="px-5 py-3.5 hover:bg-primary-50 transition-colors group">
+                <a href={p.source} target="_blank" rel="noopener" class="flex items-start justify-between gap-4">
+                  <div class="flex-1 min-w-0">
+                    <div class="text-sm font-medium text-warm-text group-hover:text-primary-600 transition-colors line-clamp-1">{p.title}</div>
+                    <div class="flex items-center gap-2 mt-1">
+                      <span class="tag tag-orange text-xs">{p.region}</span>
+                    </div>
+                  </div>
+                  <span class="text-xs text-warm-muted shrink-0">{p.date}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Heritage policies -->
+        <div class="card-warm overflow-hidden">
+          <div class="bg-gradient-to-r from-amber-500 to-amber-600 p-5 text-white flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                </svg>
+              </div>
+              <h2 class="font-display text-xl">非遗事业优惠政策</h2>
+            </div>
+            <a href="/policy/all?cat=heritage" class="text-white/80 hover:text-white text-sm flex items-center gap-1">
+              更多
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+          <!-- Image strip -->
+          <div class="h-36 overflow-hidden bg-gradient-to-r from-amber-100 to-amber-50 flex items-center justify-center gap-4 px-4">
+            {[1,2,3].map(i => (
+              <div class="w-40 h-28 shrink-0 rounded-lg bg-white/80 border border-amber-200 flex items-center justify-center text-xs text-warm-muted">
+                政策图片 {i}
+              </div>
+            ))}
+          </div>
+          <!-- Policy list -->
+          <ul class="divide-y divide-amber-50">
+            {heritagePolicies.map(p => (
+              <li class="px-5 py-3.5 hover:bg-amber-50 transition-colors group">
+                <a href={p.source} target="_blank" rel="noopener" class="flex items-start justify-between gap-4">
+                  <div class="flex-1 min-w-0">
+                    <div class="text-sm font-medium text-warm-text group-hover:text-amber-600 transition-colors line-clamp-1">{p.title}</div>
+                    <div class="flex items-center gap-2 mt-1">
+                      <span class="tag tag-yellow text-xs">{p.region}</span>
+                    </div>
+                  </div>
+                  <span class="text-xs text-warm-muted shrink-0">{p.date}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</Layout>
